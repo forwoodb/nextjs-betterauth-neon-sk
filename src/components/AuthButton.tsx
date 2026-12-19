@@ -15,7 +15,7 @@ const AuthButton = async () => {
       headers: await headers(),
     });
 
-    redirect("/auth/login");
+    redirect("/login");
   };
 
   return (
@@ -25,7 +25,7 @@ const AuthButton = async () => {
           <button className="btn">Log Out</button>
         </form>
       ) : (
-        <Link href={"/auth/login"} className="btn">
+        <Link href={"/login"} className="btn">
           Log In/Register
         </Link>
       )}

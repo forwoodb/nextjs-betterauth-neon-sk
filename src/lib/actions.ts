@@ -49,12 +49,10 @@ export const loginEmailAction = async (
 };
 
 export const loginGoogleAction = async () => {
-  // "use server";
-  // await connectDb();
-
   const response = await auth.api.signInSocial({
     body: {
       provider: "google",
+      callbackURL: "/dashboard",
     },
   });
 

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { connection } from "next/server";
 import { pool } from "@/lib/db";
 import { revalidatePath } from "next/cache";
@@ -15,7 +14,7 @@ export default async function Admin() {
   });
 
   if (!session) {
-    redirect("/auth/login");
+    redirect("/login");
   }
 
   if (session.user.role !== "admin") {

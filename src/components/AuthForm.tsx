@@ -100,12 +100,11 @@ const AuthForm = ({ mode }: { mode: "login" | "register" }) => {
       </div>
       {mode === "login" ? (
         <p>
-          Don&apos;t have an account?{" "}
-          <Link href={"/auth/register"}>Register</Link>
+          Don&apos;t have an account? <Link href={"/register"}>Register</Link>
         </p>
       ) : (
         <p>
-          Already have an account? <Link href={"/auth/login"}>Log In</Link>
+          Already have an account? <Link href={"/login"}>Log In</Link>
         </p>
       )}
     </div>
