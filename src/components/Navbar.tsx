@@ -30,7 +30,7 @@ const Navbar = () => {
               <Link href={"/"}>Home</Link>
             </li>
             <li>
-              <Link href={"/protected-route"}>Protected</Link>
+              <Link href={"/dashboard"}>Dashboard</Link>
             </li>
             {/* Uncomment this once admin user(s) is created */}
             {/* {user?.role === "admin" && ( */}
@@ -48,7 +48,7 @@ const Navbar = () => {
             <Link href={"/"}>Home</Link>
           </li>
           <li>
-            <Link href={"/protected-route"}>Protected</Link>
+            <Link href={"/dashboard"}>Dashboard</Link>
           </li>
           {/* Uncomment this once admin user(s) is created */}
           {/* {user?.role === "admin" && ( */}

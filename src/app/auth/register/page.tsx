@@ -4,7 +4,7 @@ const RegisterPage = () => {
   return (
     <main>
       <h1>Register Page</h1>
-      <AuthForm />
+      <AuthForm mode={"register"} />
     </main>
   );
 };
