@@ -16,7 +16,7 @@ import { pool } from "@/lib/db";
 async function UsersTable() {
   await connection();
   const client = await pool.connect();
-  const { rows: users } = await client.query("SELECT * FROM users");
+  const { rows: users } = await client.query(`SELECT * FROM "user"`);
 
   return (
     <table className="table">
@@ -49,7 +49,7 @@ async function UsersTable() {
 export default async function Admin() {
   return (
     <main>
-      <h1>Next.js + Neon</h1>
+      <h2 className="flex flex-col items-center">Users</h2>
       <Suspense fallback={<p>Loading users...</p>}>
         <UsersTable />
       </Suspense>
