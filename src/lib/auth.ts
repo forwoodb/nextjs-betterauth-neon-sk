@@ -1,5 +1,7 @@
 import { betterAuth } from "better-auth";
 import { pool } from "./db";
+import { nextCookies } from "better-auth/next-js";
+import { admin } from "better-auth/plugins";
 
 export const auth = betterAuth({
   database: pool,
@@ -12,4 +14,5 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
   },
+  plugins: [admin(), nextCookies()],
 });

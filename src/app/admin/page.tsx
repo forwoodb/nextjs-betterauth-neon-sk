@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { pool } from "@/lib/db";
+import { revalidatePath } from "next/cache";
+import Link from "next/link";
 
 // async function DbVersion() {
 //   await connection();
@@ -15,8 +17,14 @@ import { pool } from "@/lib/db";
 
 async function UsersTable() {
   await connection();
-  const client = await pool.connect();
-  const { rows: users } = await client.query(`SELECT * FROM "user"`);
+  const { rows: users } = await pool.query(`SELECT * FROM "user"`);
+
+  const deleteUserAction = async (id: string) => {
+    "use server";
+    await pool.query(`DELETE FROM "user" WHERE id=$1`, [id]);
+
+    revalidatePath(`/admin`);
+  };
 
   return (
     <table className="table">
@@ -33,10 +41,12 @@ async function UsersTable() {
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>
-                <button>Edit</button>
+                <Link href={"/admin/edit"}>Edit</Link>
               </td>
               <td>
-                <button>Delete</button>
+                <form action={deleteUserAction.bind(null, user.id)}>
+                  <button className="btn">Delete</button>
+                </form>
               </td>
             </tr>
           );
