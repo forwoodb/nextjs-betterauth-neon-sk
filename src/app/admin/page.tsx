@@ -18,6 +18,10 @@ export default async function Admin() {
     redirect("/auth/login");
   }
 
+  if (session.user.role !== "admin") {
+    redirect("/dashboard");
+  }
+
   await connection();
   const { rows: users } = await pool.query(`SELECT * FROM "user"`);
 
@@ -31,7 +35,6 @@ export default async function Admin() {
   return (
     <main>
       <h2 className="flex flex-col items-center">Users</h2>
-      return (
       <table className="table">
         <thead>
           <tr>

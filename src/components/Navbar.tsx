@@ -1,4 +1,6 @@
 import Link from "next/link";
+import AuthButton from "./AuthButton";
+import { Suspense } from "react";
 
 const Navbar = () => {
   return (
@@ -59,7 +61,9 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Button</a>
+        <Suspense>
+          <AuthButton />
+        </Suspense>
       </div>
     </div>
   );

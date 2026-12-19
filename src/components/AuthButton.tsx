@@ -1,11 +1,12 @@
 import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
-import { getSession } from "@/lib/session";
+import { auth } from "../lib/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 const AuthButton = async () => {
-  const session = await getSession();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
   const logoutUserAction = async () => {
     "use server";
