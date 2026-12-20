@@ -12,39 +12,44 @@ const DashboardPage = async () => {
   if (!session) {
     redirect("/login");
   }
-  console.log(session);
 
   const subscriptions = await auth.api.listActiveSubscriptions({
     headers: await headers(),
   });
 
+  const subscription = subscriptions.find((sub) => {
+    return sub;
+  });
+
+  console.log(subscription);
+
   const subscribeAction = async () => {
     "use server";
 
-    try {
-      const result = await auth.api.upgradeSubscription({
-        headers: await headers(),
-        body: {
-          plan: "pro",
-          successUrl: `http://localhost:3000/dashboard/success`,
-        },
-      });
-      console.log(result);
-    } catch (error) {
-      console.log(error);
-    }
+    const result = await auth.api.upgradeSubscription({
+      headers: await headers(),
+      body: {
+        plan: "pro",
+        // successUrl: `http://localhost:3000/dashboard/success`,
+      },
+    });
+    // console.log(result);
+    redirect(result.url as string);
   };
 
   return (
     <div className="flex flex-col items-center">
       <h1>Dashboard</h1>
-      {subscriptions ? (
+      {subscription ? (
         <p>Cancel</p>
       ) : (
         <form action={subscribeAction}>
           <button className="btn">Subscribe to Pro</button>
         </form>
       )}
+      {/* <form action={subscribeAction}>
+        <button className="btn">Subscribe to Pro</button>
+      </form> */}
     </div>
   );
 };
