@@ -28,7 +28,7 @@ export const auth = betterAuth({
         plans: [
           {
             name: "pro",
-            priceId: "price_1UgfanLuircpz8KxJyE4qelM",
+            priceId: process.env.STRIPE_PRICE_ID,
           },
         ],
       },
