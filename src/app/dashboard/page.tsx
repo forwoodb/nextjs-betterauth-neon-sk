@@ -21,8 +21,6 @@ const DashboardPage = async () => {
     return sub;
   });
 
-  console.log(subscription);
-
   const subscribeAction = async () => {
     "use server";
 
@@ -37,19 +35,24 @@ const DashboardPage = async () => {
     redirect(result.url as string);
   };
 
+  const cancelAction = async () => {
+    "use server";
+
+    console.log("click");
+  };
+
   return (
     <div className="flex flex-col items-center">
       <h1>Dashboard</h1>
       {subscription ? (
-        <p>Cancel</p>
+        <form action={cancelAction}>
+          <button className="btn">Cancel Subscription</button>
+        </form>
       ) : (
         <form action={subscribeAction}>
           <button className="btn">Subscribe to Pro</button>
         </form>
       )}
-      {/* <form action={subscribeAction}>
-        <button className="btn">Subscribe to Pro</button>
-      </form> */}
     </div>
   );
 };
