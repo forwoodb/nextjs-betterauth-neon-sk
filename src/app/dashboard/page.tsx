@@ -21,6 +21,8 @@ const DashboardPage = async () => {
     return sub;
   });
 
+  console.log(subscriptions);
+
   const subscribeAction = async () => {
     "use server";
 
@@ -38,12 +40,20 @@ const DashboardPage = async () => {
   const cancelAction = async () => {
     "use server";
 
-    console.log("click");
+    const result = await auth.api.cancelSubscription({
+      headers: await headers(),
+      body: {
+        returnUrl: "/dashboard",
+      },
+    });
+
+    redirect(result.url);
   };
 
   return (
     <div className="flex flex-col items-center">
       <h1>Dashboard</h1>
+      <p>Hello {session.user.name}</p>
       {subscription ? (
         <form action={cancelAction}>
           <button className="btn">Cancel Subscription</button>
