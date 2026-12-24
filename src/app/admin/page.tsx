@@ -31,6 +31,14 @@ export default async function Admin() {
     revalidatePath(`/admin`);
   };
 
+  // const subscriptions = await auth.api.listActiveSubscriptions({
+  //   headers: await headers(),
+  // });
+
+  // const subscription = subscriptions.find((sub) => {
+  //   return sub;
+  // });
+
   return (
     <main>
       <h2 className="flex flex-col items-center">Users</h2>

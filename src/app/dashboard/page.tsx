@@ -21,7 +21,7 @@ const DashboardPage = async () => {
     return sub;
   });
 
-  console.log(subscriptions);
+  console.log(subscription?.cancelAt);
 
   const subscribeAction = async () => {
     "use server";
@@ -54,7 +54,11 @@ const DashboardPage = async () => {
     <div className="flex flex-col items-center">
       <h1>Dashboard</h1>
       <p>Hello {session.user.name}</p>
-      {subscription ? (
+      {subscription?.cancelAt !== null ? (
+        <form action={subscribeAction}>
+          <button className="btn">Renew Subscription</button>
+        </form>
+      ) : subscription ? (
         <form action={cancelAction}>
           <button className="btn">Cancel Subscription</button>
         </form>
