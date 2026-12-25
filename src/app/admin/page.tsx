@@ -2,43 +2,20 @@ import { connection } from "next/server";
 import { pool } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-
-// A simpler fix is the admin plugin's API
-// (auth.api.removeUser, auth.api.setRole,
-// auth.api.adminUpdateUser),
-// which does the permission check for you.
-// It also stops you from going around Better Auth with raw SQL.
+import { requireAdmin } from "@/lib/auth-guards";
 
 export const instant = false;
 
 export default async function Admin() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/login");
-  }
-
-  if (session.user.role !== "admin") {
-    redirect("/dashboard");
-  }
+  await requireAdmin();
 
   await connection();
   const { rows: users } = await pool.query(`SELECT * FROM "user"`);
 
   const deleteUserAction = async (id: string) => {
     "use server";
-    if (!session) {
-      redirect("/login");
-    }
+    await requireAdmin();
 
-    if (session.user.role !== "admin") {
-      redirect("/dashboard");
-    }
     await pool.query(`DELETE FROM "user" WHERE id=$1`, [id]);
 
     revalidatePath(`/admin`);

@@ -1,16 +1,9 @@
 import Link from "next/link";
 import AuthButton from "./AuthButton";
+import AdminLink from "./AdminLink";
 import { Suspense } from "react";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 
-const Navbar = async () => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  const user = session?.user;
-
+const Navbar = () => {
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -42,12 +35,9 @@ const Navbar = async () => {
             <li>
               <Link href={"/dashboard"}>Dashboard</Link>
             </li>
-            {/* Uncomment this once admin user(s) is created */}
-            {user?.role === "admin" && (
-              <li>
-                <Link href={"/admin"}>Admin</Link>
-              </li>
-            )}
+            <Suspense>
+              <AdminLink />
+            </Suspense>
           </ul>
         </div>
         <a className="btn btn-ghost text-xl">AuthStarter</a>
@@ -60,12 +50,9 @@ const Navbar = async () => {
           <li>
             <Link href={"/dashboard"}>Dashboard</Link>
           </li>
-          {/* Uncomment this once admin user(s) is created */}
-          {user?.role === "admin" && (
-            <li>
-              <Link href={"/admin"}>Admin</Link>
-            </li>
-          )}
+          <Suspense>
+            <AdminLink />
+          </Suspense>
         </ul>
       </div>
       <div className="navbar-end">
