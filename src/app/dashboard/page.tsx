@@ -21,8 +21,6 @@ const DashboardPage = async () => {
     return sub;
   });
 
-  console.log(subscription?.cancelAt);
-
   const subscribeAction = async () => {
     "use server";
 

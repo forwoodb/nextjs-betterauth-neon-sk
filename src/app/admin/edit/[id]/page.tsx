@@ -1,5 +1,7 @@
+import { auth } from "@/lib/auth";
 import { pool } from "@/lib/db";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -11,6 +13,18 @@ async function EditUserForm({ params }: { params: Promise<{ id: string }> }) {
   );
   const user = rows[0];
   if (!user) notFound();
+
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
+  if (session.user.role !== "admin") {
+    redirect("/dashboard");
+  }
 
   const updateUserAction = async (formData: FormData) => {
     "use server";
