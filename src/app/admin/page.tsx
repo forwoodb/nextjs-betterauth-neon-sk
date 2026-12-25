@@ -6,6 +6,12 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+// A simpler fix is the admin plugin's API
+// (auth.api.removeUser, auth.api.setRole,
+// auth.api.adminUpdateUser),
+// which does the permission check for you.
+// It also stops you from going around Better Auth with raw SQL.
+
 export const instant = false;
 
 export default async function Admin() {
@@ -26,6 +32,13 @@ export default async function Admin() {
 
   const deleteUserAction = async (id: string) => {
     "use server";
+    if (!session) {
+      redirect("/login");
+    }
+
+    if (session.user.role !== "admin") {
+      redirect("/dashboard");
+    }
     await pool.query(`DELETE FROM "user" WHERE id=$1`, [id]);
 
     revalidatePath(`/admin`);
