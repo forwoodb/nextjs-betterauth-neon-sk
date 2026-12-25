@@ -27,7 +27,7 @@ const AuthForm = ({ mode }: { mode: "login" | "register" }) => {
                 Name
               </label>
               <input
-                type="name"
+                type="text"
                 name="name"
                 id="name"
                 className="input"

@@ -32,7 +32,6 @@ const DashboardPage = async () => {
         // successUrl: `http://localhost:3000/dashboard/success`,
       },
     });
-    // console.log(result);
     redirect(result.url as string);
   };
 
